@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import meta from '../fragments/_meta.json';
+import * as rendus from '../lib/rendus.js';
+
+export function getStaticPaths() {
+  return Object.entries(meta).filter(([nom]) => nom !== '404').map(([nom, m]) => ({
+    params: { page: m.path === '/' ? undefined : m.path.replace(/^\/|\/$/g, '') },
+    props: { nom },
+  }));
+}
+const { nom } = Astro.props;
+const m = meta[nom];
+const html = rendus.pageHtml(nom);
+---
+<Base titre={m.title} description={m.description} page={nom} chemin={m.path} classeBody={m.bodyClass}>
+  <Fragment set:html={html} />
+</Base>

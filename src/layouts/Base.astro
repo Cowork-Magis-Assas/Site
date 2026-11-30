@@ -1,0 +1,53 @@
+---
+import enteteBrut from '../fragments/_header.html?raw';
+import piedBrut from '../fragments/_footer.html?raw';
+const { titre, description, page, chemin, classeBody } = Astro.props;
+const site = 'https://cowork-magis.org';
+
+// Lien actif dans le menu + libellés français des boutons du menu mobile
+let entete = enteteBrut
+  .replace(' aria-current="page"', '')
+  .replace('aria-label="Open menu"', 'aria-label="Ouvrir le menu"')
+  .replace('aria-label="Close menu"', 'aria-label="Fermer le menu"');
+if (chemin === '/') entete = entete.replace('rel="home"', 'rel="home" aria-current="page"');
+entete = entete.replace(`href="${chemin}"><span`, `href="${chemin}" aria-current="page"><span`);
+---
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titre}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={site + chemin}>
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cowork Magis">
+<meta property="og:title" content={titre}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={site + chemin}>
+<meta property="og:image" content={site + '/assets/partage.jpg'}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/medias/2025/09/cropped-Cowork-MAGIS-Picto-32x32.png" sizes="32x32">
+<link rel="icon" href="/medias/2025/09/cropped-Cowork-MAGIS-Picto-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/medias/2025/09/cropped-Cowork-MAGIS-Picto-180x180.png">
+<link rel="preload" href="/assets/fonts/Manrope-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href={`/css/p-${page}.css`}>
+<link rel="stylesheet" href="/css/complements.css">
+<script is:inline>
+  // Liens d'invitation / de mot de passe de l'administration → /admin/
+  if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/admin/' + location.hash);
+</script>
+</head>
+<body class={classeBody}>
+<div class="wp-site-blocks">
+<Fragment set:html={entete} />
+<slot />
+<Fragment set:html={piedBrut} />
+</div>
+<script is:inline src="/js/site.js" defer></script>
+</body>
+</html>

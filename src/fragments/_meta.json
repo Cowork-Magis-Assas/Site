@@ -1,0 +1,98 @@
+{
+ "index": {
+  "path": "/",
+  "title": "Cowork Magis – La pépinière jésuite des jeunes professionnels à Paris",
+  "description": "Le Cowork Magis, pépinière jésuite des jeunes entrepreneurs à Paris 6e : un lieu pour travailler, un accompagnement pro et spi, une communauté.",
+  "og": {},
+  "bodyClass": "home wp-singular page-template-default page page-id-15 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "la-vie-au-cowork": {
+  "path": "/la-vie-au-cowork/",
+  "title": "La vie au cowork – Cowork Magis",
+  "description": "Le lieu, l’accompagnement et la convivialité au Cowork Magis : un mois type, des vidéos et des témoignages.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-1014 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "startups": {
+  "path": "/startups/",
+  "title": "Les projets accompagnés par Magis – Cowork Magis",
+  "description": "Les projets accompagnés au Cowork Magis : ceux qui s’y construisent aujourd’hui et les alumni.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-1022 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "qui-sommes-nous": {
+  "path": "/qui-sommes-nous/",
+  "title": "Qui sommes-nous ? – Cowork Magis",
+  "description": "L’équipe, le conseil d’administration et les mentors du Cowork Magis, projet de la Compagnie de Jésus à Paris.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-213 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "concretement": {
+  "path": "/concretement/",
+  "title": "Modalités & tarifs – Cowork Magis",
+  "description": "Formules, tarifs, coworkings partenaires et étapes d’admission au Cowork Magis.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-206 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "actualites": {
+  "path": "/actualites/",
+  "title": "Actualités – Cowork Magis",
+  "description": "Les dernières actualités du Cowork Magis et les rendez-vous qui rythment la vie du cowork.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-1024 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "apportez-votre-aide": {
+  "path": "/apportez-votre-aide/",
+  "title": "Nous soutenir – Cowork Magis",
+  "description": "Mentorat, compétences, dons : comment soutenir les jeunes entrepreneurs du Cowork Magis.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-765 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "contact": {
+  "path": "/contact/",
+  "title": "Contact & Infos pratiques – Cowork Magis",
+  "description": "Écrire au Cowork Magis, venir au 12 rue d’Assas (Paris 6e) : adresse, horaires, accès.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-17 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "candidater": {
+  "path": "/candidater/",
+  "title": "Candidater – Cowork Magis",
+  "description": "Candidater au Cowork Magis : un formulaire en 3 étapes, étudié par l’équipe.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-1143 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "politique-de-confidentialite": {
+  "path": "/politique-de-confidentialite/",
+  "title": "Politique de confidentialité – Cowork Magis",
+  "description": "Politique de confidentialité du site du Cowork Magis.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-408 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "merci": {
+  "path": "/merci/",
+  "title": "Message envoyé – Cowork Magis",
+  "description": "Votre message a bien été envoyé au Cowork Magis.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-408 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ },
+ "404": {
+  "path": "/404/",
+  "title": "Page introuvable – Cowork Magis",
+  "description": "Cette page n’existe pas ou a changé d’adresse.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-408 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
+ }
+}

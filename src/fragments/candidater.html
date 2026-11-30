@@ -1,0 +1,67 @@
+<main id="wp--skip-link--target" class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:0">
+	
+	<div class="wp-block-group alignfull cm-entete-bande has-accent-5-background-color has-background has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+		
+		<div class="cm-entete cm-entete--candidater"><div class="cm-entete__texte"><p class="cm-entete__surtitre">Rejoindre le cowork</p><h1 class="cm-entete__titre">Candidater</h1><div class="cm-entete__intro">
+<p class="cm-cand__chapo wp-block-paragraph">Le Cowork Magis accueille les entrepreneurs de 20 à 35 ans qui portent un projet précis. Quelques questions pour faire connaissance : ce n’est pas une inscription, votre demande est étudiée par l’équipe, qui revient vers vous pour une rencontre.</p>
+</div></div><figure class="cm-entete__visuel cm-cadre--turquoise"><img src="/medias/2021/09/CoworkMagis-R0016828-1024x683.jpeg" alt="L’open space du Cowork Magis" fetchpriority="high" decoding="async"><span class="cm-entete__badge">3 étapes, quelques minutes</span></figure></div>
+		
+	</div>
+	
+
+	
+	<div class="wp-block-group alignfull cm-page-contenu has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+		
+
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
+
+	<div class="cm-cand" id="candidature">
+		<div class="cm-cand__merci" tabindex="-1" hidden><p class="cm-cand__merci-titre">Merci, votre demande est bien arrivée.</p><p>L’équipe l’étudie et revient vers vous pour vous proposer une rencontre, autour d’un café ou d’un thé.</p><p><a class="cm-cand__lien" href="/la-vie-au-cowork/">En attendant, découvrir la vie au cowork</a></p></div>		<form class="cm-cand__form" method="post" action="/api/candidature" data-rest="/api/candidature" novalidate>
+			<input type="hidden" name="action" value="cm_candidature">
+			<input type="hidden" name="debut" value="1796046831">
+			<div class="cm-cand__piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+
+			<div class="cm-cand__progression" aria-hidden="true"><span></span></div>
+			<p class="cm-cand__etape-num" aria-live="polite"></p>
+						<p class="cm-cand__erreur" role="alert" hidden></p>
+
+			<fieldset class="cm-cand__etape" data-titre="Vous">
+				<legend>Faisons connaissance</legend>
+				<div class="cm-cand__ligne">
+					<label class="cm-cand__champ"><span>Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+					<label class="cm-cand__champ"><span>Nom</span><input type="text" name="nom" autocomplete="family-name" required></label>
+				</div>
+				<label class="cm-cand__champ"><span>Adresse e-mail</span><input type="email" name="email" autocomplete="email" required></label>
+				<div class="cm-cand__ligne">
+					<label class="cm-cand__champ"><span>Téléphone <em>facultatif</em></span><input type="tel" name="telephone" autocomplete="tel"></label>
+					<label class="cm-cand__champ"><span>Date de naissance</span><input type="date" name="naissance" required max="2026-11-30"></label>
+				</div>
+			</fieldset>
+
+			<fieldset class="cm-cand__etape" data-titre="Votre projet">
+				<legend>Votre projet</legend>
+				<div class="cm-cand__groupe" role="radiogroup" aria-label="Votre situation professionnelle actuelle">
+					<p class="cm-cand__question">Votre situation professionnelle actuelle</p>
+					<div class="cm-cand__choix-grille"><label class="cm-cand__choix"><input type="radio" name="situation" value="Je suis freelance" required><span>Je suis freelance</span></label><label class="cm-cand__choix"><input type="radio" name="situation" value="Je me lance en tant qu’entrepreneur"><span>Je me lance en tant qu’entrepreneur</span></label><label class="cm-cand__choix"><input type="radio" name="situation" value="Je suis déjà lancé·e"><span>Je suis déjà lancé·e</span></label><label class="cm-cand__choix"><input type="radio" name="situation" value="Je suis salarié·e"><span>Je suis salarié·e</span></label></div>
+				</div>
+				<label class="cm-cand__champ"><span>Votre projet en une phrase</span><textarea name="projet" rows="3" required maxlength="600" placeholder="Ce que vous faites, pour qui, et ce qui vous anime"></textarea></label>
+			</fieldset>
+
+			<fieldset class="cm-cand__etape" data-titre="Pour finir">
+				<legend>Comment nous avez-vous connus ? <em>facultatif</em></legend>
+				<div class="cm-cand__choix-grille cm-cand__choix-grille--puces"><label class="cm-cand__choix"><input type="radio" name="connu" value="Famille"><span>Famille</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="Des amis ou amis d’amis"><span>Des amis ou amis d’amis</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="Les réseaux sociaux"><span>Les réseaux sociaux</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="Un réseau d’entrepreneurs"><span>Un réseau d’entrepreneurs</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="Des réseaux ou lieux jésuites"><span>Des réseaux ou lieux jésuites</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="Des coworkers ou anciens coworkers"><span>Des coworkers ou anciens coworkers</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="Une paroisse parisienne"><span>Une paroisse parisienne</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="Un réseau de jeunes pros catholiques"><span>Un réseau de jeunes pros catholiques</span></label><label class="cm-cand__choix"><input type="radio" name="connu" value="autre"><span>Autre</span></label></div>
+				<label class="cm-cand__champ cm-cand__autre"><span>Précisez</span><input type="text" name="connu_autre"></label>
+			</fieldset>
+
+			<div class="cm-cand__actions">
+				<button type="button" class="cm-cand__bouton cm-cand__bouton--retour" hidden>Retour</button>
+				<button type="button" class="cm-cand__bouton cm-cand__bouton--suivant" hidden>Continuer</button>
+				<button type="submit" class="cm-cand__bouton cm-cand__bouton--envoyer">Envoyer ma candidature</button>
+			</div>
+		</form>
+	</div>
+	
+</div>
+	</div>
+	
+</main>

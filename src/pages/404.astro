@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import meta from '../fragments/_meta.json';
+import { pageHtml } from '../lib/rendus.js';
+const m = meta['404'];
+---
+<Base titre={m.title} description={m.description} page="404" chemin="/404/" classeBody={m.bodyClass}>
+  <Fragment set:html={pageHtml('404')} />
+</Base>

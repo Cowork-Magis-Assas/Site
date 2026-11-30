@@ -1,0 +1,140 @@
+# Administration du site (Decap CMS) — https://cowork-magis.org/admin/
+# Connexion par e-mail (Netlify Identity, sur invitation). Chaque enregistrement publie le site en 1 à 2 minutes.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: 'Ajout : {{collection}} « {{slug}} »'
+    update: 'Modification : {{collection}} « {{slug}} »'
+    delete: 'Suppression : {{collection}} « {{slug}} »'
+    uploadMedia: 'Image ajoutée : {{path}}'
+    deleteMedia: 'Image supprimée : {{path}}'
+
+locale: fr
+site_url: https://cowork-magis.org
+display_url: https://cowork-magis.org
+logo_url: /medias/2025/09/cropped-Cowork-MAGIS-Picto-192x192.png
+media_folder: public/medias/divers
+public_folder: /medias/divers
+slug:
+  encoding: ascii
+  clean_accents: true
+editor:
+  preview: false
+
+collections:
+  - name: projets
+    label: Projets
+    label_singular: Projet
+    description: Les projets du trombi (page Projets) et du bandeau défilant de l’accueil. Les chiffres clés se calculent tout seuls.
+    folder: src/content/projets
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{nom}}'
+    identifier_field: nom
+    summary: '{{nom}} — {{secteur}} ({{depuis}})'
+    sortable_fields: [nom, depuis, ordre]
+    view_groups:
+      - label: Statut
+        field: au_cowork
+    media_folder: /public/medias/projets
+    public_folder: /medias/projets
+    fields:
+      - { name: nom, label: Nom du projet, widget: string }
+      - { name: au_cowork, label: Au cowork en ce moment, hint: Décochez quand le projet quitte le cowork (il passe dans les alumni)., widget: boolean, default: true }
+      - { name: secteur, label: Secteur, hint: 'Court, ex. « PropTech », « Santé numérique »', widget: string, required: false }
+      - { name: proposition, label: Proposition de valeur, hint: Une ou deux phrases., widget: text, required: false }
+      - { name: depuis, label: Année d’arrivée au cowork, widget: number, value_type: int, min: 2000, max: 2100, required: false }
+      - { name: lien, label: Site web, hint: 'Adresse complète, avec https://', widget: string, required: false }
+      - { name: logo, label: Logo, hint: Fond transparent ou blanc de préférence. Sans logo, la carte affiche les initiales., widget: image, required: false, choose_url: false }
+      - { name: ordre, label: Ordre d’affichage, hint: Les plus petits nombres s’affichent en premier., widget: number, value_type: int, default: 500, required: false }
+
+  - name: equipe
+    label: Équipe
+    label_singular: Personne
+    description: 'Page Équipe : l’équipe, le conseil d’administration et les mentors. La section Mentors s’affiche dès qu’une personne y est ajoutée.'
+    folder: src/content/equipe
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{nom}}-{{groupe}}'
+    identifier_field: nom
+    summary: '{{nom}} — {{groupe}}'
+    view_groups:
+      - label: Groupe
+        field: groupe
+    media_folder: /public/medias/equipe
+    public_folder: /medias/equipe
+    fields:
+      - { name: nom, label: Prénom et nom, widget: string }
+      - name: groupe
+        label: Groupe
+        widget: select
+        options:
+          - { label: L’équipe, value: equipe }
+          - { label: Le conseil d’administration, value: ca }
+          - { label: Les mentors, value: mentors }
+        default: equipe
+      - { name: role, label: Rôle, hint: Une ligne par information (Entrée pour aller à la ligne)., widget: text, required: false }
+      - { name: comite, label: Membre du comité de candidatures, widget: boolean, default: false }
+      - { name: photo, label: Photo, hint: Photo carrée de préférence. Sans photo, les initiales s’affichent., widget: image, required: false, choose_url: false }
+      - { name: ordre, label: Ordre d’affichage, hint: Les plus petits nombres s’affichent en premier., widget: number, value_type: int, default: 500, required: false }
+
+  - name: rendez-vous
+    label: Un mois type
+    label_singular: Rendez-vous
+    description: Le calendrier « Un mois type » de la page La vie au cowork.
+    folder: src/content/rendez-vous
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{nom}}'
+    identifier_field: nom
+    summary: '{{nom}} — {{jour}}, semaine {{semaine}}'
+    fields:
+      - { name: nom, label: Nom, widget: string }
+      - name: famille
+        label: Couleur / famille
+        widget: select
+        options:
+          - { label: Entre entrepreneurs, value: entre }
+          - { label: Côté pro, value: pro }
+          - { label: Côté spi, value: spi }
+      - name: semaine
+        label: Semaine du mois
+        widget: select
+        options:
+          - { label: Toutes les semaines, value: toutes }
+          - { label: Semaine 1, value: '1' }
+          - { label: Semaine 2, value: '2' }
+          - { label: Semaine 3, value: '3' }
+          - { label: Semaine 4, value: '4' }
+      - name: jour
+        label: Jour
+        widget: select
+        options: [lundi, mardi, mercredi, jeudi, vendredi]
+      - { name: frequence, label: Fréquence affichée, hint: 'ex. « Chaque mois »', widget: string }
+      - { name: detail, label: Détail (au survol), widget: text }
+      - { name: ordre, label: Ordre, widget: number, value_type: int, default: 100, required: false }
+
+  - name: linkedin
+    label: Posts LinkedIn
+    label_singular: Post LinkedIn
+    description: 'Les derniers posts affichés sur l’accueil (3) et sur Actualités (6). Pour en ajouter un : copiez le lien du post sur LinkedIn (… > Copier le lien), un extrait du texte et l’image.'
+    folder: src/content/linkedin
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{fields.titre}}'
+    identifier_field: titre
+    summary: '{{date | date("DD/MM/YYYY")}} — {{titre}}'
+    sortable_fields: [date, titre]
+    media_folder: /public/medias/linkedin
+    public_folder: /medias/linkedin
+    fields:
+      - { name: titre, label: Titre (pour s’y retrouver), hint: N’apparaît pas sur le site., widget: string }
+      - { name: date, label: Date de publication, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+      - { name: lien, label: Lien du post LinkedIn, widget: string }
+      - { name: texte, label: Texte (début du post), hint: Les premières lignes suffisent, la carte coupe automatiquement., widget: text }
+      - { name: image, label: Image, widget: image, required: false, choose_url: false }

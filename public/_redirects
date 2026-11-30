@@ -1,0 +1,17 @@
+# Anciennes pages WordPress → nouvelles pages
+/faites-un-don/*                      /apportez-votre-aide/#don   301
+/faites-un-don                        /apportez-votre-aide/#don   301
+/les-rendez-vous/*                    /actualites/                301
+/les-rendez-vous                      /actualites/                301
+/accompagnement-pro-et-spi-garanti/*  /la-vie-au-cowork/          301
+/accompagnement-pro-et-spi-garanti    /la-vie-au-cowork/          301
+/pour-les-fourmis-et-les-marmottes/*  /la-vie-au-cowork/          301
+/pour-les-fourmis-et-les-marmottes    /la-vie-au-cowork/          301
+/mais-encore-concretement/*           /qui-sommes-nous/           301
+/mais-encore-concretement             /qui-sommes-nous/           301
+/projets/*                            /startups/                  301
+/projets                              /startups/                  301
+/equipe                               /qui-sommes-nous/           301
+/wp-admin/*                           /admin/                     301
+/wp-login.php                         /admin/                     301
+/feed/*                               /actualites/                301

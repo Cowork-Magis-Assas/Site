@@ -1,0 +1,30 @@
+/* Compléments du site statique (remplacent des extensions WordPress) */
+
+/* Fil LinkedIn */
+.cm-linkedin { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 781px) { .cm-linkedin { grid-template-columns: 1fr; } }
+.cm-linkedin__post a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; background: var(--wp--preset--color--base, #fff); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px rgba(30, 20, 80, .06); transition: transform .2s ease, box-shadow .2s ease; }
+.cm-linkedin__post a:hover, .cm-linkedin__post a:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(30, 20, 80, .12); }
+.cm-linkedin__image { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #f1eff8; }
+.cm-linkedin__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-linkedin__corps { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }
+.cm-linkedin__corps time { font-size: .8rem; opacity: .65; }
+.cm-linkedin__texte { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
+.cm-linkedin__post--texte .cm-linkedin__texte { -webkit-line-clamp: 10; }
+.cm-linkedin__suite { margin-top: auto; font-weight: 600; font-size: .9rem; }
+.cm-linkedin__vide { text-align: center; }
+
+/* Formulaire de contact (Netlify Forms) */
+.cm-contact-form { display: grid; gap: 1rem; }
+.cm-contact-form .cm-cand__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 600px) { .cm-contact-form .cm-cand__duo { grid-template-columns: 1fr; } }
+.cm-contact-form .cm-cand__champ { display: grid; gap: .35rem; }
+.cm-contact-form input, .cm-contact-form textarea { font: inherit; width: 100%; box-sizing: border-box; padding: .75rem .9rem; border: 1px solid rgba(0,0,0,.18); border-radius: 10px; background: #fff; }
+.cm-contact-form input:focus, .cm-contact-form textarea:focus { outline: 2px solid currentColor; outline-offset: 1px; }
+.cm-contact-form em { font-style: normal; opacity: .6; font-size: .85em; }
+.cm-contact-form button { cursor: pointer; border: 0; }
+.cm-cand__piege { position: absolute !important; left: -9999px !important; }
+
+/* Plan d'accès (OpenStreetMap) */
+.cm-carte iframe { display: block; width: 100%; height: 420px; border: 0; border-radius: 16px; }
+.cm-carte p { margin-top: .5rem; font-size: .9rem; }
