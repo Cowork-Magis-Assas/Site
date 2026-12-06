@@ -132,8 +132,9 @@ export const LINKEDIN3 = () => linkedin(3);
 export const LINKEDIN6 = () => linkedin(6);
 
 export function CONTACT() {
-  return `<form class="cm-contact-form" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="site_web">
-<input type="hidden" name="form-name" value="contact">
+  // Formulaire caché : sert seulement à déclarer « contact » à Netlify Forms (la fonction /api/contact y recopie chaque message).
+  return `<form name="contact" data-netlify="true" netlify-honeypot="site_web" hidden><input name="prenom"><input name="nom"><input name="email"><input name="projet"><textarea name="message"></textarea><input name="site_web"></form>
+<form class="cm-contact-form" method="POST" action="/api/contact">
 <p class="cm-cand__piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
 <div class="cm-cand__duo">
 <label class="cm-cand__champ"><span>Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>

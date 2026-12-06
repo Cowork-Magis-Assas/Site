@@ -194,3 +194,14 @@
 		});
 		montrer(0);
 	})();
+
+/* Formulaire de contact : message si l'envoi a échoué (/contact/?erreur=1) */
+(function () {
+	var form = document.querySelector('.cm-contact-form');
+	if (!form || !/[?&]erreur=1/.test(location.search)) { return; }
+	var p = document.createElement('p');
+	p.className = 'cm-cand__erreur';
+	p.setAttribute('role', 'alert');
+	p.textContent = 'Votre message n’a pas pu être envoyé. Vérifiez les champs et réessayez, ou écrivez-nous directement par e-mail.';
+	form.insertBefore(p, form.firstChild);
+})();

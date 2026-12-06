@@ -1,4 +1,6 @@
-// Formulaire « Candidater » : vérifie les réponses et les transmet au Google Form du cowork.
+// Formulaire « Candidater » : vérifie les réponses, les envoie au script Google de suivi (Sheet + e-mails)
+// si SUIVI_URL est réglé, et les transmet au Google Form du cowork sauf si GOOGLE_FORM vaut « non ».
+import { envoyerAuSuivi } from '../lib/suivi.mjs';
 // Correspondance relevée le 28/10/2026 (identifiants « entry.… » et valeurs exactes des choix).
 const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeoceWZ-nuGbF9zqiF7GaGNAuCwh7BZqH-fXXzTpmXTwyOWpw/formResponse';
 const C = {
@@ -53,13 +55,29 @@ export default async (req) => {
   if (CONNUS[connu]) corps.set(C.connu, CONNUS[connu]);
   else if (connu === 'autre' && autre) { corps.set(C.connu, '__other_option__'); corps.set(`${C.connu}.other_option_response`, autre); }
 
+  const versGoogleForm = (process.env.GOOGLE_FORM || 'oui').toLowerCase() !== 'non';
+  let recu = false;
   try {
-    const rep = await fetch(GFORM, { method: 'POST', body: corps, signal: AbortSignal.timeout(15000) });
-    if (rep.status !== 200) throw new Error(String(rep.status));
+    recu = await envoyerAuSuivi('candidature', {
+      prenom, nom, email, telephone: tel, naissance: naiss, situation: situ, projet,
+      connu: connu === 'autre' ? autre : connu,
+    });
   } catch (e) {
-    console.error('Envoi au Google Form impossible', e);
-    return json(false, 'Votre demande n’a pas pu être envoyée. Réessayez dans un instant, ou écrivez-nous depuis la page Contact.', 502);
+    console.error(e);
+    if (!versGoogleForm) {
+      return json(false, 'Votre demande n’a pas pu être envoyée. Réessayez dans un instant, ou écrivez-nous depuis la page Contact.', 502);
+    }
   }
+  if (versGoogleForm) {
+    try {
+      const rep = await fetch(GFORM, { method: 'POST', body: corps, signal: AbortSignal.timeout(15000) });
+      if (rep.status !== 200) throw new Error(String(rep.status));
+      recu = true;
+    } catch (e) {
+      console.error('Envoi au Google Form impossible', e);
+    }
+  }
+  if (!recu) return json(false, 'Votre demande n’a pas pu être envoyée. Réessayez dans un instant, ou écrivez-nous depuis la page Contact.', 502);
   return json(true);
 };
 
