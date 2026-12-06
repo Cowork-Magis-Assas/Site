@@ -205,3 +205,50 @@
 	p.textContent = 'Votre message n’a pas pu être envoyé. Vérifiez les champs et réessayez, ou écrivez-nous directement par e-mail.';
 	form.insertBefore(p, form.firstChild);
 })();
+
+/* « Proposer mon aide » (page Nous soutenir) : le bouton ouvre le formulaire, envoi sans quitter la page */
+(function () {
+	var bloc = document.getElementById('proposer-mon-aide');
+	if (!bloc || !window.fetch) { return; }
+	var form = bloc.querySelector('.cm-aide__form');
+	var erreur = form.querySelector('.cm-cand__erreur');
+	var bouton = form.querySelector('button[type="submit"]');
+	var ouvrir = document.querySelector('.cm-aide__ouvrir');
+	form.querySelector('[name="debut"]').value = Math.floor(Date.now() / 1000);
+	if (location.hash !== '#proposer-mon-aide') { bloc.hidden = true; }
+	if (ouvrir) {
+		ouvrir.addEventListener('click', function (e) {
+			e.preventDefault();
+			bloc.hidden = false;
+			bloc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			var p = form.querySelector('input[name="prenom"]'); if (p) { setTimeout(function () { p.focus({ preventScroll: true }); }, 400); }
+		});
+	}
+	form.addEventListener('submit', function (e) {
+		e.preventDefault();
+		var champs = form.querySelectorAll('input[required], textarea[required]');
+		for (var k = 0; k < champs.length; k++) {
+			if (!champs[k].checkValidity()) {
+				erreur.textContent = champs[k].type === 'email' && champs[k].value ? 'Cette adresse e-mail ne semble pas valide.' : 'Merci de remplir les champs obligatoires.';
+				erreur.hidden = false; champs[k].focus(); return;
+			}
+		}
+		if (!form.querySelector('input[name="aide"]:checked')) {
+			erreur.textContent = 'Choisissez au moins une façon d’aider.'; erreur.hidden = false; return;
+		}
+		var donnees = new FormData();
+		['prenom', 'nom', 'email', 'telephone', 'parcours', 'message', 'site_web', 'debut'].forEach(function (n) { donnees.append(n, form.querySelector('[name="' + n + '"]').value); });
+		['aide', 'domaines'].forEach(function (n) {
+			donnees.append(n, Array.prototype.map.call(form.querySelectorAll('input[name="' + n + '"]:checked'), function (c) { return c.value; }).join(', '));
+		});
+		var d = form.querySelector('input[name="dispo"]:checked'); donnees.append('dispo', d ? d.value : '');
+		bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; erreur.hidden = true;
+		fetch(form.action, { method: 'POST', body: donnees })
+			.then(function (r) { return r.json().then(function (j) { return r.ok && j.ok ? j : Promise.reject(j); }); })
+			.then(function () { form.hidden = true; var m = bloc.querySelector('.cm-aide__merci'); m.hidden = false; m.focus(); })
+			.catch(function (j) {
+				erreur.textContent = (j && j.message) || 'Votre proposition n’a pas pu être envoyée. Réessayez dans un instant.';
+				erreur.hidden = false; bouton.disabled = false; bouton.textContent = 'Envoyer ma proposition';
+			});
+	});
+})();

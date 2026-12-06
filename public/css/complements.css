@@ -61,3 +61,10 @@
 .cm-dos .cm-cand__actions { border-top: 1px solid rgba(31, 25, 82, 0.12); padding-top: 1.25rem; }
 .cm-dos__plus-tard { margin-right: auto; }
 @media (max-width: 600px) { .cm-dos__plus-tard { margin-right: 0; width: 100%; } }
+
+/* ---------- « Proposer mon aide » (page Nous soutenir) ---------- */
+.cm-aide { margin: 2.5rem auto 0; max-width: 46rem; scroll-margin-top: 7rem; }
+.cm-aide__form { background: var(--wp--preset--color--base); border: 1px solid rgba(31, 25, 82, 0.12); border-radius: 1rem; box-shadow: 0 24px 48px -32px rgba(31, 25, 82, 0.45); padding: clamp(1.5rem, 4vw, 2.5rem); text-align: left; }
+.cm-aide__titre { color: var(--wp--preset--color--indigo-profond); font-family: var(--wp--preset--font-family--manrope); font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
+.cm-aide .cm-cand__groupe { margin-bottom: 1.3rem; }
+.cm-aide .cm-cand__merci { text-align: left; }

@@ -6,6 +6,7 @@
  *   - Candidature : ajoute une ligne dans « Candidatures », vérifie l'âge, puis
  *       · hors critères → mail de refus poli ;
  *       · sinon → mail avec un lien personnel vers le dossier de candidature en ligne ;
+ *   - Proposer mon aide : ligne dans « Aides », remerciement, alerte à l'équipe ;
  *   - Dossier : enregistre les réponses au fur et à mesure dans « Dossiers » (le candidat peut revenir
  *     plus tard avec son lien), puis prévient l'équipe quand il l'envoie.
  *
@@ -75,6 +76,16 @@ const TEXTES = {
       'Nous vous souhaitons beaucoup de réussite dans votre projet.',
     ],
     bouton: null,
+  },
+  aide: {
+    sujet: 'Merci pour votre proposition d’aide',
+    surtitre: 'Nous soutenir',
+    titre: 'Merci {prenom} !',
+    paragraphes: [
+      'Nous avons bien reçu votre proposition d’aide et nous vous en remercions chaleureusement.',
+      'Les jeunes entrepreneurs du Cowork Magis avancent grâce à des personnes comme vous. L’équipe revient vers vous rapidement pour faire connaissance et voir ensemble comment vous pourriez les accompagner.',
+    ],
+    bouton: { texte: 'Découvrir les projets accompagnés', lien: '/startups/' },
   },
   dossier: {
     sujet: 'Nous avons bien reçu votre dossier',
@@ -170,6 +181,7 @@ const SECTIONS_DOC = [
 
 const COL_CANDIDATURE = ['Date', 'Prénom', 'Nom', 'E-mail', 'Téléphone', 'Date de naissance', 'Âge', 'Situation', 'Projet', 'Connu par', 'Suite donnée'];
 const COL_CONTACT = ['Date', 'Prénom', 'Nom', 'E-mail', 'Projet', 'Message'];
+const COL_AIDE = ['Date', 'Prénom', 'Nom', 'E-mail', 'Téléphone', 'Type d’aide', 'Domaines', 'Métier et parcours', 'Disponibilité', 'Message'];
 const COL_DOSSIER = ['Jeton', 'Prénom', 'Nom', 'E-mail', 'Statut', 'Lien envoyé le', 'Mis à jour le', 'Envoyé le', 'Document']
   .concat(QUESTIONS.map((q) => q[1]), ['Réponses (technique)']);
 const N_FIXES = 9; // colonnes avant les questions
@@ -182,6 +194,7 @@ function doPost(e) {
     if (d.type === 'contact') return repondre(traiterContact(d));
     if (d.type === 'candidature') return repondre(traiterCandidature(d));
     if (d.type === 'dossier') return repondre(traiterDossier(d));
+    if (d.type === 'aide') return repondre(traiterAide(d));
     return repondre({ ok: false, erreur: 'type inconnu' });
   } catch (err) {
     console.error(err);
@@ -197,6 +210,18 @@ function traiterContact(d) {
   alerte('Nouvelle demande de contact : ' + d.prenom + ' ' + d.nom, 'Vous avez une nouvelle demande de contact',
     [['Prénom', d.prenom], ['Nom', d.nom], ['E-mail', d.email], ['Projet', d.projet], ['Message', d.message]],
     d, 'Re : votre message au Cowork Magis');
+  return { ok: true };
+}
+
+// ------------------------- Proposer mon aide -------------------------
+
+function traiterAide(d) {
+  onglet('Aides', COL_AIDE).appendRow([new Date(), d.prenom, d.nom, d.email, d.telephone || '', d.aide, d.domaines || '', d.parcours, d.dispo || '', d.message || '']);
+  mailPersonne('aide', d);
+  alerte('Nouvelle proposition d’aide : ' + d.prenom + ' ' + d.nom, 'Quelqu’un propose son aide',
+    [['Prénom', d.prenom], ['Nom', d.nom], ['E-mail', d.email], ['Téléphone', d.telephone], ['Type d’aide', d.aide],
+      ['Domaines', d.domaines], ['Métier et parcours', d.parcours], ['Disponibilité', d.dispo], ['Message', d.message]],
+    d, 'Votre proposition d’aide au Cowork Magis');
   return { ok: true };
 }
 
@@ -460,6 +485,7 @@ function echapper(s) {
 function tester() {
   onglet('Candidatures', COL_CANDIDATURE);
   onglet('Dossiers', COL_DOSSIER);
+  onglet('Aides', COL_AIDE);
   dossierDrive(); // crée le dossier Drive s'il n'existe pas (et demande l'autorisation Drive)
   DocumentApp.getActiveDocument; // demande l'autorisation Google Docs
   traiterContact({

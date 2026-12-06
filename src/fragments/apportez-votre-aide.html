@@ -68,10 +68,36 @@
 
 
 <div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
-<div class="wp-block-button"><a class="wp-block-button__link has-base-color has-rose-texte-background-color has-text-color has-background wp-element-button" href="/contact/">Proposer mon aide</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-base-color has-rose-texte-background-color has-text-color has-background wp-element-button cm-aide__ouvrir" href="#proposer-mon-aide">Proposer mon aide</a></div>
 
 </div>
 
+<div id="proposer-mon-aide" class="cm-cand cm-aide">
+<div class="cm-cand__merci cm-aide__merci" tabindex="-1" hidden><p class="cm-cand__merci-titre">Merci pour votre proposition !</p><p>Nous avons bien reçu votre message. L’équipe du Cowork Magis revient vers vous rapidement pour faire connaissance. Vous avez reçu une confirmation par e-mail.</p></div>
+<form class="cm-aide__form" method="post" action="/api/aide" novalidate>
+<p class="cm-aide__titre">Proposer mon aide</p>
+<p class="cm-cand__erreur" role="alert" hidden></p>
+<div class="cm-cand__piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="debut" value="">
+<div class="cm-cand__ligne">
+<label class="cm-cand__champ"><span>Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+<label class="cm-cand__champ"><span>Nom</span><input type="text" name="nom" autocomplete="family-name" required></label>
+</div>
+<div class="cm-cand__ligne">
+<label class="cm-cand__champ"><span>Adresse e-mail</span><input type="email" name="email" autocomplete="email" required></label>
+<label class="cm-cand__champ"><span>Téléphone <em>facultatif</em></span><input type="tel" name="telephone" autocomplete="tel"></label>
+</div>
+<div class="cm-cand__groupe"><p class="cm-cand__question">Comment aimeriez-vous aider ? <em>plusieurs choix possibles</em></p>
+<div class="cm-cand__choix-grille cm-cand__choix-grille--puces"><label class="cm-cand__choix"><input type="checkbox" name="aide" value="Mentorer un entrepreneur"><span>Mentorer un entrepreneur</span></label><label class="cm-cand__choix"><input type="checkbox" name="aide" value="Aide juridique, financière ou comptable"><span>Aide juridique, financière ou comptable</span></label><label class="cm-cand__choix"><input type="checkbox" name="aide" value="Une autre compétence clé"><span>Une autre compétence clé</span></label></div></div>
+<div class="cm-cand__groupe"><p class="cm-cand__question">Vos domaines d’expertise <em>facultatif</em></p>
+<div class="cm-cand__choix-grille cm-cand__choix-grille--puces"><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Stratégie"><span>Stratégie</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Finance et levée de fonds"><span>Finance et levée de fonds</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Juridique"><span>Juridique</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Comptabilité"><span>Comptabilité</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Marketing et communication"><span>Marketing et communication</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Commercial"><span>Commercial</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Pitch"><span>Pitch</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="Tech et digital"><span>Tech et digital</span></label><label class="cm-cand__choix"><input type="checkbox" name="domaines" value="RH et management"><span>RH et management</span></label></div></div>
+<label class="cm-cand__champ"><span>Votre métier et votre parcours, en quelques mots</span><textarea name="parcours" rows="3" maxlength="2000" required></textarea></label>
+<div class="cm-cand__groupe"><p class="cm-cand__question">Votre disponibilité</p>
+<div class="cm-cand__choix-grille cm-cand__choix-grille--puces"><label class="cm-cand__choix"><input type="radio" name="dispo" value="Environ 1 heure par mois"><span>Environ 1 heure par mois</span></label><label class="cm-cand__choix"><input type="radio" name="dispo" value="Ponctuellement"><span>Ponctuellement</span></label><label class="cm-cand__choix"><input type="radio" name="dispo" value="À définir ensemble"><span>À définir ensemble</span></label></div></div>
+<label class="cm-cand__champ"><span>Un message <em>facultatif</em></span><textarea name="message" rows="3" maxlength="3000"></textarea></label>
+<div class="cm-cand__actions"><button type="submit" class="cm-cand__bouton cm-cand__bouton--envoyer">Envoyer ma proposition</button></div>
+</form>
+</div>
 </div>
 
 
