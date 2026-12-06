@@ -19,6 +19,7 @@ entete = entete.replace(`href="${chemin}"><span`, `href="${chemin}" aria-current
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titre}</title>
 <meta name="description" content={description}>
+{page === 'dossier' && <meta name="robots" content="noindex, nofollow">}
 <link rel="canonical" href={site + chemin}>
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">

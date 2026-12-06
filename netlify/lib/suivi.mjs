@@ -19,3 +19,18 @@ export async function envoyerAuSuivi(type, donnees) {
   if (!rep.ok || !j.ok) throw new Error(`Suivi Google : ${rep.status} ${texte.slice(0, 200)}`);
   return true;
 }
+
+// Variante qui renvoie la réponse du script (pour le dossier : charger, enregistrer, envoyer).
+export async function appelerSuivi(donnees) {
+  const url = process.env.SUIVI_URL;
+  if (!url) return { ok: false, erreur: 'suivi non branché' };
+  const rep = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ cle: process.env.SUIVI_CLE || '', ...donnees }),
+    redirect: 'follow',
+    signal: AbortSignal.timeout(25000),
+  });
+  const texte = await rep.text();
+  try { return JSON.parse(texte); } catch { return { ok: false, erreur: `réponse inattendue (${rep.status})` }; }
+}

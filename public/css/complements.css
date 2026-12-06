@@ -28,3 +28,36 @@
 /* Plan d'accès (OpenStreetMap) */
 .cm-carte iframe { display: block; width: 100%; height: 420px; border: 0; border-radius: 16px; }
 .cm-carte p { margin-top: .5rem; font-size: .9rem; }
+
+/* ---------- Dossier de candidature en ligne (/dossier/) ---------- */
+.cm-dos__barre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; }
+.cm-dos__statut { color: var(--wp--preset--color--accent-4); font-size: 0.9rem; margin: 0 0 1rem; }
+.cm-dos__statut.is-ok::before { content: "✓ "; color: var(--wp--preset--color--turquoise-texte); font-weight: 700; }
+.cm-dos__statut.is-erreur { color: var(--wp--preset--color--rose-texte); font-weight: 600; }
+.cm-dos__intro { color: var(--wp--preset--color--accent-4); margin: -0.5rem 0 1.5rem; }
+.cm-dos__aide { color: var(--wp--preset--color--accent-4); font-size: 0.9rem; margin-top: -0.2rem; }
+.cm-dos__q { display: grid; grid-template-columns: 2rem 1fr; gap: 0 0.75rem; align-items: start; }
+.cm-dos__num { background: var(--wp--preset--color--indigo-profond); border-radius: 999px; color: #fff; font-family: var(--wp--preset--font-family--manrope); font-size: 0.85rem; font-weight: 700; height: 2rem; line-height: 2rem; text-align: center; width: 2rem; }
+.cm-dos .cm-cand__groupe { margin-bottom: 1.4rem; }
+.cm-dos__chiffres { overflow-x: auto; margin-bottom: 1.2rem; }
+.cm-dos__chiffres table { border-collapse: separate; border-spacing: 0.5rem 0.4rem; margin-left: -0.5rem; min-width: 34rem; width: calc(100% + 1rem); }
+.cm-dos__chiffres th { color: var(--wp--preset--color--indigo-profond); font-size: 0.9rem; font-weight: 600; text-align: left; }
+.cm-dos__chiffres thead th { text-align: center; }
+.cm-dos__chiffres input { border: 1.5px solid rgba(31, 25, 82, 0.22); border-radius: 0.6rem; font: inherit; padding: 0.6rem 0.7rem; text-align: right; width: 100%; box-sizing: border-box; }
+.cm-dos__chiffres input:focus { border-color: var(--wp--preset--color--indigo-profond); outline: 2px solid var(--wp--preset--color--accent-1); outline-offset: 1px; }
+.cm-dos__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cm-dos__encart { background: var(--wp--preset--color--accent-5); border-left: 4px solid var(--wp--preset--color--accent-1); border-radius: 0.75rem; margin: 0 0 1.4rem; padding: 1rem 1.25rem; }
+.cm-dos__encart-titre { color: var(--wp--preset--color--indigo-profond); font-family: var(--wp--preset--font-family--manrope); font-weight: 800; margin: 0 0 0.4rem; }
+.cm-dos__encart ul { margin: 0 0 0.5rem; padding-left: 1.2rem; }
+.cm-dos__encart p:last-child, .cm-dos__encart ul:last-child { margin-bottom: 0; }
+.cm-dos__legal { border: 1px solid rgba(31, 25, 82, 0.18); border-radius: 0.75rem; font-size: 0.92rem; max-height: 15rem; margin: 0 0 1rem; overflow-y: auto; padding: 1rem 1.25rem; }
+.cm-dos__legal:focus-visible { outline: 3px solid var(--wp--preset--color--accent-1); }
+.cm-dos__case { display: block; margin-bottom: 1.4rem; }
+.cm-dos__case span { padding-left: 2.8rem; position: relative; }
+.cm-dos__case span::before { border: 2px solid currentColor; border-radius: 0.3rem; content: ""; height: 1.1rem; left: 1rem; position: absolute; top: 50%; transform: translateY(-50%); width: 1.1rem; }
+.cm-dos__case input:checked + span::before { content: "✓"; font-size: 0.9rem; line-height: 1.1rem; text-align: center; }
+.cm-dos__message { margin-bottom: 1rem; }
+.cm-dos__chargement p { color: var(--wp--preset--color--accent-4); }
+.cm-dos .cm-cand__actions { border-top: 1px solid rgba(31, 25, 82, 0.12); padding-top: 1.25rem; }
+.cm-dos__plus-tard { margin-right: auto; }
+@media (max-width: 600px) { .cm-dos__plus-tard { margin-right: 0; width: 100%; } }

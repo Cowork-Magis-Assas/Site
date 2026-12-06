@@ -1,9 +1,11 @@
-# E-mails automatiques des formulaires (candidature et contact)
+# Formulaires du site : suivi, e-mails automatiques et dossier de candidature
 
-À chaque candidature ou message de contact envoyé depuis le site :
-- la demande s'ajoute dans un Google Sheet (onglets « Candidatures » et « Contacts ») ;
-- la personne reçoit un e-mail de confirmation ;
-- l'équipe reçoit une alerte par e-mail.
+- **Contact** : ligne dans l'onglet « Contacts », e-mail de remerciement à la personne, alerte à l'équipe.
+- **Candidater** : ligne dans « Candidatures », puis selon l'âge (réglable, 20 à 40 ans par défaut) :
+  refus poli, ou e-mail avec un **lien personnel vers le dossier de candidature en ligne** (page /dossier/).
+- **Dossier** : enregistré au fur et à mesure dans « Dossiers » (le candidat peut revenir avec son lien).
+  Quand il l'envoie : confirmation au candidat, alerte à l'équipe, et **un Google Doc** avec ses réponses
+  est créé dans le dossier Drive « Dossiers de candidature – Cowork Magis » (lien dans l'alerte et dans le Sheet).
 
 Les e-mails partent du compte Google qui installe le script. Comptez 10 minutes.
 
@@ -15,11 +17,16 @@ Les e-mails partent du compte Google qui installe le script. Comptez 10 minutes.
    - `CLE` : un mot de passe long, inventé (le même servira dans Netlify) ;
    - `EQUIPE` : les adresses qui reçoivent les alertes ;
    - `REPONDRE_A` : l'adresse à laquelle les personnes répondent ;
-   - les textes des e-mails si besoin.
+   - `SITE` : l'adresse du site (https://cowork-magis.org une fois le domaine branché) ;
+   - `DOSSIER_DRIVE` : laisser vide, ou l'identifiant d'un dossier Drive existant pour y ranger les documents ;
+   - `AGE_MIN` / `AGE_MAX` et les textes des e-mails si besoin.
 4. Enregistrer (icône disquette).
 5. Choisir la fonction **tester** dans la liste en haut, cliquer sur **▶ Exécuter**, puis autoriser
    (« Paramètres avancés → Accéder au projet (non sécurisé) » : c'est normal, le script est le vôtre).
-   Résultat attendu : deux onglets dans le Sheet, une ligne de test, et deux e-mails reçus.
+   Résultat attendu : trois onglets (Candidatures, Contacts, Dossiers), une ligne de test dans Contacts,
+   le dossier Drive créé, et deux e-mails reçus.
+   Si vous recopiez une nouvelle version du code plus tard : relancez « tester » (de nouvelles autorisations
+   peuvent être demandées), puis publiez une nouvelle version (étape 2).
 
 ## 2. Publier le script
 

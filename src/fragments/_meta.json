@@ -94,5 +94,13 @@
   "og": {},
   "bodyClass": "wp-singular page-template-default page page-id-408 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
   "header_same": true
+ },
+ "dossier": {
+  "path": "/dossier/",
+  "title": "Votre dossier de candidature – Cowork Magis",
+  "description": "Dossier de candidature au Cowork Magis.",
+  "og": {},
+  "bodyClass": "wp-singular page-template-default page page-id-1143 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive wp-child-theme-coworkmagis-blocks",
+  "header_same": true
  }
 }
