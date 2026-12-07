@@ -119,7 +119,14 @@
 					if (pas) { e.preventDefault(); choisir(onglets[(i + pas + onglets.length) % onglets.length], true); }
 				});
 			});
-			choisir(location.hash === '#alumni' ? onglets[1] : onglets[0]);
+			// Lien direct vers une carte (/startups/#projet-propyo) : bon onglet, défilement et mise en évidence.
+			var carte = /^#projet-/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+			var dansAlumni = location.hash === '#alumni' || (carte && carte.closest('#alumni'));
+			choisir(dansAlumni ? onglets[1] : onglets[0]);
+			if (carte) {
+				carte.classList.add('cm-trombi__carte--ciblee');
+				setTimeout(function () { carte.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200);
+			}
 		});
 	})();
 

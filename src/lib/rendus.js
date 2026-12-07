@@ -2,6 +2,9 @@
 // Le balisage reprend exactement celui de l'ancien thème WordPress pour garder le même style.
 import { projets, actuelles, alumni, equipe, rendezVous, postsLinkedin, chiffres, esc, monogramme, estCarre } from './data.js';
 
+// Ancre de chaque carte (ex. /startups/#projet-propyo), utilisée par le tableau des fiches projets.
+export const ancreProjet = (nom) => 'projet-' + String(nom).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function carteProjet(p, niveau = 'h3') {
   const logo = p.logo
     ? `<span class="cm-trombi__logo${estCarre(p.logo) ? '' : ' cm-trombi__logo--large'}"><img src="${esc(p.logo)}" alt="" loading="lazy" decoding="async"></span>`
@@ -13,7 +16,7 @@ function carteProjet(p, niveau = 'h3') {
   const meta = [];
   if (p.secteur) meta.push(esc(p.secteur));
   if (p.depuis) meta.push(esc((p.au_cowork ? 'depuis ' : 'promo ') + p.depuis));
-  let h = `<li class="cm-trombi__carte${p.au_cowork ? ' cm-trombi__carte--au-cowork' : ' cm-trombi__carte--alumni'}${p.lien ? ' cm-trombi__carte--lien' : ''}">`;
+  let h = `<li id="${ancreProjet(p.nom)}" class="cm-trombi__carte${p.au_cowork ? ' cm-trombi__carte--au-cowork' : ' cm-trombi__carte--alumni'}${p.lien ? ' cm-trombi__carte--lien' : ''}">`;
   h += `<div class="cm-trombi__haut">${logo}`;
   if (p.au_cowork) h += '<span class="cm-trombi__statut">au cowork</span>';
   h += '</div>';
