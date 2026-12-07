@@ -68,3 +68,14 @@
 .cm-aide__titre { color: var(--wp--preset--color--indigo-profond); font-family: var(--wp--preset--font-family--manrope); font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
 .cm-aide .cm-cand__groupe { margin-bottom: 1.3rem; }
 .cm-aide .cm-cand__merci { text-align: left; }
+
+/* ---------- Vidéo YouTube chargée au clic (page Qui sommes-nous) ---------- */
+.cm-yt { aspect-ratio: 16 / 9; background: var(--wp--preset--color--indigo-profond); border: 0; border-radius: 1rem; cursor: pointer; display: block; overflow: hidden; padding: 0; position: relative; width: 100%; }
+.cm-yt img { height: 100%; inset: 0; object-fit: cover; position: absolute; width: 100%; }
+.cm-yt__voile { background: linear-gradient(180deg, rgba(31, 25, 82, 0.15) 30%, rgba(31, 25, 82, 0.85)); inset: 0; position: absolute; }
+.cm-yt__lecture { align-items: center; background: var(--wp--preset--color--rose-texte); border-radius: 999px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5); color: #fff; display: flex; height: 4.5rem; justify-content: center; left: 50%; position: absolute; top: 45%; transform: translate(-50%, -50%); transition: transform 0.2s ease; width: 4.5rem; }
+.cm-yt:hover .cm-yt__lecture, .cm-yt:focus-visible .cm-yt__lecture { transform: translate(-50%, -50%) scale(1.08); }
+.cm-yt:focus-visible { outline: 3px solid var(--wp--preset--color--accent-1); outline-offset: 3px; }
+.cm-yt__titre { bottom: 1.1rem; color: #fff; font-family: var(--wp--preset--font-family--manrope); font-size: 1.05rem; font-weight: 800; left: 1.25rem; position: absolute; right: 1.25rem; text-align: left; }
+.cm-yt__titre small { display: block; font-family: var(--wp--preset--font-family--fira-sans, inherit); font-size: 0.8rem; font-weight: 500; opacity: 0.85; }
+.cm-yt-lecteur { aspect-ratio: 16 / 9; border: 0; border-radius: 1rem; display: block; height: auto; width: 100%; }

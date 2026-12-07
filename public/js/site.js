@@ -252,3 +252,19 @@
 			});
 	});
 })();
+
+/* Vidéos YouTube : vignette cliquable, le lecteur (youtube-nocookie) ne se charge qu'au clic */
+(function () {
+	document.querySelectorAll('.cm-yt[data-yt]').forEach(function (b) {
+		b.addEventListener('click', function () {
+			var f = document.createElement('iframe');
+			f.className = 'cm-yt-lecteur';
+			f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+			f.title = b.getAttribute('aria-label') || 'Vidéo';
+			f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+			f.allowFullscreen = true;
+			b.replaceWith(f);
+			f.focus();
+		});
+	});
+})();
